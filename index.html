@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142d48">
+<title>Labour Attendance</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  margin: 0;
+  padding: 20px;
+}
+
+.app {
+  max-width: 450px;
+  margin: auto;
+}
+
+.header {
+  background: #142d48;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  border-radius: 20px;
+}
+
+.header h1 {
+  font-size: 23px;
+}
+
+.header p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  margin: 12px 0 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  padding: 20px 10px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.checkin {
+  background: #dcfce7;
+  color: #15803d;
+  flex: 1;
+}
+
+.checkout {
+  background: #fee2e2;
+  color: #dc2626;
+  flex: 1;
+}
+
+.selected {
+  outline: 2px solid currentColor;
+}
+
+.submit {
+  background: #142d48;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+#message {
+  text-align: center;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div style="font-size:45px;">👷</div>
+    <h1>LABOUR ATTENDANCE</h1>
+    <p>Employee Management System</p>
+  </div>
+
+  <div class="card">
+
+    <h2>Mark Attendance</h2>
+
+    <label>Employee ID</label>
+
+    <input id="employeeId"
+      type="text"
+      placeholder="Enter Employee ID">
+
+    <div class="buttons">
+
+      <button class="checkin"
+        onclick="selectType('check in', this)">
+        ↪ CHECK IN
+      </button>
+
+      <button class="checkout"
+        onclick="selectType('check out', this)">
+        ↩ CHECK OUT
+      </button>
+
+    </div>
+
+    <button class="submit"
+      onclick="submitAttendance()">
+      Submit Attendance
+    </button>
+
+    <p id="message"></p>
+
+    <div class="footer">
+      Dubai, United Arab Emirates
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Labour Attendance Management System
+  </div>
+
+</div>
+
+<script>
+
+let attendanceType = "";
+
+function selectType(type, button) {
+  attendanceType = type;
+
+  document.querySelectorAll(".buttons button")
+    .forEach(btn => btn.classList.remove("selected"));
+
+  button.classList.add("selected");
+}
+
+function submitAttendance() {
+
+  const id = document.getElementById("employeeId")
+    .value.trim();
+
+  const message = document.getElementById("message");
+
+  if (!id || !attendanceType) {
+    message.style.color = "red";
+    message.textContent =
+      "Please enter Employee ID and select attendance type.";
+    return;
+  }
+
+  message.style.color = "#142d48";
+  message.textContent =
+    "Preview ready. Attendance system is not connected yet.";
+}
+
+</script>
+
+</body>
+</html>
