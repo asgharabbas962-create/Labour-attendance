@@ -188,9 +188,27 @@ function submitAttendance() {
     return;
   }
 
-  message.style.color = "#142d48";
-  message.textContent =
-    "Preview ready. Attendance system is not connected yet.";
+message.textContent = "Connecting...";
+
+fetch("https://sadar.app.n8n.cloud/webhook-test/labour-attendance", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    employeeId: id,
+    attendanceType: attendanceType
+  })
+})
+.then(response => {
+  if (!response.ok) throw new Error("Connection failed");
+  message.style.color = "green";
+  message.textContent = "Connection successful!";
+})
+.catch(() => {
+  message.style.color = "red";
+  message.textContent = "Connection failed!";
+});  
 }
 
 </script>
