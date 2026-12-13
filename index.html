@@ -190,7 +190,7 @@ function submitAttendance() {
 
 message.textContent = "Connecting...";
 
-fetch("https://sadar.app.n8n.cloud/webhook-test/labour-attendance", {
+fetch("https://sadar.app.n8n.cloud/webhook/labour-attendance", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"
