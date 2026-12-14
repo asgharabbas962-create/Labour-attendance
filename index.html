@@ -167,7 +167,8 @@ button {
 <script>
 
 let attendanceType = "";
-
+document.getElementById("employeeId").value = localStorage.getItem("employeeId") || "";
+document.getElementById("employeeName").value = localStorage.getItem("employeeName") || "";
 function selectType(type, button) {
   attendanceType = type;
 
@@ -208,6 +209,8 @@ fetch("https://sadar.app.n8n.cloud/webhook/labour-attendance", {
   if (!response.ok) throw new Error("Connection failed");
   message.style.color = "green";
   message.textContent = "Connection successful!";
+  localStorage.setItem("employeeId", id);
+  localStorage.setItem("employeeName", name); 
 })
 .catch(() => {
   message.style.color = "red";
