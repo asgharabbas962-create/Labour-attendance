@@ -127,7 +127,10 @@ button {
     <input id="employeeId"
       type="text"
       placeholder="Enter Employee ID">
-
+<label>Employee Name</label>
+<input id="employeeName"
+       type="text"
+       placeholder="Enter Employee Name">
     <div class="buttons">
 
       <button class="checkin"
@@ -178,13 +181,13 @@ function submitAttendance() {
 
   const id = document.getElementById("employeeId")
     .value.trim();
-
+const name = document.getElementById("employeeName").value.trim();
   const message = document.getElementById("message");
 
-  if (!id || !attendanceType) {
+if (!id || !name || !attendanceType) {
     message.style.color = "red";
     message.textContent =
-      "Please enter Employee ID and select attendance type.";
+    "Please enter Employee ID, Name and select attendance type.";
     return;
   }
 
@@ -196,11 +199,12 @@ fetch("https://sadar.app.n8n.cloud/webhook/labour-attendance", {
     "Content-Type": "application/json"
   },
   body: JSON.stringify({
-    employeeId: id,
-    attendanceType: attendanceType
-  })
+  employeeId: id,
+ employeeName: name, 
+  attendanceType: attendanceType
 })
-.then(response => {
+})
+ .then(response => { 
   if (!response.ok) throw new Error("Connection failed");
   message.style.color = "green";
   message.textContent = "Connection successful!";
