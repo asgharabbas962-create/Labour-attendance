@@ -8,84 +8,225 @@
 <title>Attendance Pro</title>
 <style>
 *{box-sizing:border-box}
-body{--bg:#0b1220;--card:#162235;--ink:#f1f5f9;--muted:#a1b2c9;--line:#334155;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif;margin:0}
-body.light{--bg:#edf2f8;--card:#fff;--ink:#142d48;--muted:#52647b;--line:#dbe3ed}
-main{max-width:480px;margin:auto;padding:20px 16px 100px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-h1{font-size:21px;margin:0}
+body{
+--bg:#0b1220;
+--card:#162235;
+--ink:#f1f5f9;
+--muted:#a1b2c9;
+--line:#334155;
+background:var(--bg);
+color:var(--ink);
+font:15px system-ui,sans-serif;
+margin:0
+}
+body.light{
+--bg:#edf2f8;
+--card:#fff;
+--ink:#142d48;
+--muted:#52647b;
+--line:#dbe3ed
+}
+main{
+max-width:520px;
+margin:auto;
+padding:20px 16px 110px
+}
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:22px
+}
+h1{font-size:23px;margin:0}
 h2{font-size:19px;margin:0 0 14px}
 p,small{color:var(--muted)}
 small{display:block}
-button,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:13px;padding:14px;color:white;background:#2563eb;font-weight:700}
+button,input,select,textarea{font:inherit}
+button{
+cursor:pointer;
+border:0;
+border-radius:13px;
+padding:14px;
+color:white;
+background:#2563eb;
+font-weight:700
+}
 button:disabled{opacity:.5}
-input{display:block;width:100%;padding:13px;margin:7px 0 15px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}
+input,select,textarea{
+display:block;
+width:100%;
+padding:13px;
+margin:7px 0 15px;
+border:1px solid var(--line);
+border-radius:11px;
+background:var(--bg);
+color:var(--ink)
+}
 label{font-size:13px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0}
-.hero{background:linear-gradient(125deg,#12335d,#1d4ed8);color:white;text-align:center;border:0}
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:20px;
+padding:19px;
+margin:14px 0
+}
+.hero{
+background:linear-gradient(125deg,#12335d,#1d4ed8);
+color:white;
+text-align:center;
+border:0
+}
 .hero small{color:#dbeafe}
-.clock{font-size:42px;font-weight:750;font-variant-numeric:tabular-nums;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clock{
+font-size:42px;
+font-weight:750;
+margin:12px 0
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
 .wide{width:100%;margin-top:12px}
 .in{background:#047857}
 .out{background:#be123c}
-.selected{outline:3px solid #60a5fa;outline-offset:2px}
-.stat{background:var(--bg);padding:15px;border-radius:14px}
-.stat b{display:block;font-size:25px;margin:8px 0}
+.selected{
+outline:3px solid #60a5fa;
+outline-offset:2px
+}
+.stat{
+background:var(--bg);
+padding:15px;
+border-radius:14px
+}
+.stat b{
+display:block;
+font-size:23px;
+margin:8px 0
+}
 .green{color:#34d399}
 .amber{color:#f59e0b}
 .red{color:#fb7185}
 .blue{color:#60a5fa}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.calendar span{padding:9px 0;border-radius:8px;background:var(--bg)}
+.calendar{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:5px;
+text-align:center
+}
+.calendar span{
+padding:10px 0;
+border-radius:8px;
+background:var(--bg)
+}
 .calendar .today{outline:2px solid #60a5fa}
-.calendar small{font-size:11px}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;background:var(--card);border:1px solid var(--line);padding:8px 4px max(8px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
-nav button{flex:1;background:none;color:var(--muted);font-size:11px;padding:8px 2px}
+.calendar .present{background:#047857;color:white}
+.calendar .absent{background:#be123c;color:white}
+.calendar .half{background:#b45309;color:white}
+.calendar .leave{background:#2563eb;color:white}
+nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:min(520px,100%);
+display:flex;
+background:var(--card);
+border:1px solid var(--line);
+padding:8px 4px max(8px,env(safe-area-inset-bottom));
+border-radius:20px 20px 0 0;
+z-index:100
+}
+nav button{
+flex:1;
+background:none;
+color:var(--muted);
+font-size:10px;
+padding:8px 2px
+}
 nav button.active{color:#60a5fa}
 nav b{display:block;font-size:22px}
-.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.ghost{
+background:var(--bg);
+color:var(--ink);
+border:1px solid var(--line)
+}
 .page[hidden]{display:none}
-.msg{font-size:13px;min-height:18px;overflow-wrap:anywhere}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{color:#60a5fa;font-size:12px;font-weight:700}
-footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+.msg{
+font-size:13px;
+min-height:18px;
+overflow-wrap:anywhere
+}
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px
+}
+.tag{
+color:#60a5fa;
+font-size:12px;
+font-weight:700
+}
+.avatar{
+width:65px;
+height:65px;
+border-radius:50%;
+background:#2563eb;
+display:grid;
+place-items:center;
+font-size:30px;
+color:white;
+margin:10px auto
+}
+.record{
+padding:12px 0;
+border-bottom:1px solid var(--line)
+}
+.connection{
+font-size:12px;
+text-align:center;
+padding:8px;
+border-radius:10px;
+background:var(--card);
+margin-bottom:12px
+}
+footer{
+text-align:center;
+font-size:12px;
+color:var(--muted);
+margin-top:20px
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div>
-<small>EMPLOYEE MANAGEMENT</small>
-<h1>◈ Attendance Pro</h1>
+<small>SMART EMPLOYEE MANAGEMENT</small>
+<h1>Attendance Pro</h1>
 </div>
 <button class="ghost" id="theme">☀</button>
 </header>
-
+<div class="connection" id="connection"></div>
 <section class="page" id="home">
 <div class="card hero">
 <small id="today"></small>
 <div class="clock" id="clock"></div>
-<small>Dubai • Duty 08:00 AM – 05:00 PM</small>
+<small>Dubai | Duty 08:00 AM - 05:00 PM</small>
 </div>
 
 <div class="card">
-<div class="row">
 <h2>Mark attendance</h2>
-<span class="tag">DUTY</span>
-</div>
-
 <label>Employee ID</label>
 <input id="employeeId" placeholder="EMP001">
-
 <label>Employee name</label>
 <input id="employeeName" placeholder="Full name">
 
 <div class="grid">
-<button class="in" id="in">↪ CHECK IN</button>
-<button class="out" id="out">↩ CHECK OUT</button>
+<button class="in" id="in">CHECK IN</button>
+<button class="out" id="out">CHECK OUT</button>
 </div>
-
 <button class="wide" id="submit">Submit attendance</button>
 <p class="msg" id="message"></p>
 </div>
@@ -107,9 +248,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
 
 <div class="card">
 <h2>Attendance overview</h2>
-<small id="overviewEmployee">No report loaded</small>
-
-<div class="grid" style="margin-top:12px">
+<div class="grid">
 <div class="stat">
 <small>Full days</small>
 <b class="green" id="fullDays">—</b>
@@ -127,35 +266,27 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
 <b class="blue" id="totalDays">—</b>
 </div>
 </div>
-
-<button class="wide" data-go="report">View attendance report</button>
+<button class="wide" data-go="report">Attendance report</button>
 </div>
 </section>
 
 <section class="page" id="report" hidden>
-
 <div class="card">
 <h2>Secure attendance report</h2>
-
 <label>Employee ID</label>
-<input id="reportId" placeholder="EMP001">
-
+<input id="reportId">
 <label>Admin username</label>
-<input id="reportUser" autocomplete="off">
-
+<input id="reportUser">
 <label>Admin password</label>
-<input id="reportPassword" type="password" autocomplete="off">
-
-<button class="wide" id="refresh">⟳ Refresh report</button>
-
-<p id="reportMsg" class="msg">Enter authorized credentials.</p>
+<input id="reportPassword" type="password">
+<button class="wide" id="refresh">Load report</button>
+<p id="reportMsg" class="msg"></p>
 </div>
 
 <div class="card">
 <h2 id="reportName">Employee summary</h2>
-<small id="reportPeriod">Reporting period not verified</small>
-
-<div class="grid" style="margin-top:12px">
+<small id="reportPeriod"></small>
+<div class="grid">
 <div class="stat">
 <small>Full days</small>
 <b class="green" id="rFull">—</b>
@@ -173,79 +304,105 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
 <b class="blue" id="rTotal">—</b>
 </div>
 </div>
-
-<p id="updated">Last updated: —</p>
-
 <button class="wide ghost" id="clearReport">Clear report</button>
 </div>
 
 <div class="card">
 <h2>Monthly calendar</h2>
-<small class="month"></small>
-<div class="calendar" id="calendar" style="margin-top:16px"></div>
-<p>Daily attendance history is not connected yet.</p>
+<small id="month"></small>
+<div class="calendar" id="calendar"></div>
+<p>Green: Present | Red: Absent</p>
+<p>Orange: Half day | Blue: Leave</p>
+<small>Unmarked days have no verified record.</small>
 </div>
 
+<div class="card">
+<h2>Attendance history</h2>
+<div id="history">No report loaded.</div>
+</div>
+</section>
+
+<section class="page" id="leavePage" hidden>
+<div class="card">
+<h2>Leave request</h2>
+<form id="leaveForm">
+<label>Leave type</label>
+<select id="leaveType">
+<option>Annual Leave</option>
+<option>Sick Leave</option>
+<option>Emergency Leave</option>
+<option>Half Day</option>
+</select>
+<label>From date</label>
+<input id="leaveFrom" type="date" required>
+<label>To date</label>
+<input id="leaveTo" type="date" required>
+<label>Reason</label>
+<textarea id="leaveReason" required></textarea>
+<button class="wide">Submit request</button>
+</form>
+<p id="leaveMsg" class="msg"></p>
+</div>
+<div class="card">
+<h2>My leave requests</h2>
+<button class="wide ghost" id="loadLeaves">Refresh requests</button>
+<div id="leaveHistory"></div>
+</div>
 </section>
 
 <section class="page" id="alerts" hidden>
 <div class="card">
 <h2>Duty reminders</h2>
-
 <div class="row">
 <div>
 <b>Morning reminder</b>
-<small>07:50 AM Dubai time</small>
+<small>07:50 AM</small>
 </div>
-<input style="width:auto;margin:0" type="checkbox" id="morning">
+<input type="checkbox" id="morning" style="width:auto">
 </div>
-
-<hr style="border:0;border-top:1px solid var(--line)">
-
 <div class="row">
 <div>
 <b>Evening reminder</b>
-<small>04:50 PM Dubai time</small>
+<small>04:50 PM</small>
 </div>
-<input style="width:auto;margin:0" type="checkbox" id="evening">
+<input type="checkbox" id="evening" style="width:auto">
 </div>
-
-<p>Reminders work only while the app is open and running.</p>
-
-<button class="wide ghost" id="testAlert">Test reminder</button>
+<button class="wide" id="testAlert">Test reminder</button>
+<p>Reminders require the app to be running.</p>
 </div>
 </section>
 
 <section class="page" id="profile" hidden>
-<div class="card">
-<h2>Employee profile</h2>
-<p id="profileName">Not signed in</p>
-<small>Verified account connection pending.</small>
-
+<div class="card" style="text-align:center">
+<div class="avatar">👤</div>
+<h2 id="profileName">Employee</h2>
+<p id="profileId">Not signed in</p>
 <div class="grid">
 <button data-go="register">Register</button>
-<button class="ghost" data-go="login">Login</button>
+<button data-go="login">Login</button>
 </div>
-
-<button class="wide ghost" id="clear">Clear saved ID and name</button>
+<button class="wide ghost" data-go="admin">Admin panel</button>
+<button class="wide out" id="logout">Logout</button>
 </div>
 </section>
 
 <section class="page" id="register" hidden>
 <div class="card">
-<h2>New employee registration</h2>
-
+<h2>Employee registration</h2>
 <form id="registration">
-<label>Full name<input required autocomplete="name"></label>
-<label>Mobile number<input type="tel" required placeholder="+971"></label>
-<label>Job title<input required></label>
-<label>Joining date<input type="date" required></label>
-<label>Security PIN (6 digits)<input type="password" inputmode="numeric" pattern="[0-9]{6}" required></label>
+<label>Full name</label>
+<input id="regName" required>
+<label>Mobile number</label>
+<input id="regMobile" type="tel" required>
+<label>Job title</label>
+<input id="regJob" required>
+<label>Joining date</label>
+<input id="regDate" type="date" required>
+<label>Security PIN</label>
+<input id="regPin" type="password" inputmode="numeric" pattern="[0-9]{6}" required>
 <button class="wide">Create account</button>
 </form>
-
-<p class="msg" id="regMsg">Registration requires server connection.</p>
-
+<p id="regMsg" class="msg"></p>
 <button class="wide ghost" data-go="login">Already registered? Login</button>
 </div>
 </section>
@@ -253,46 +410,105 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
 <section class="page" id="login" hidden>
 <div class="card">
 <h2>Employee login</h2>
-
 <form id="loginForm">
-<label>Employee ID<input required></label>
-<label>Security PIN<input type="password" inputmode="numeric" required></label>
+<label>Employee ID</label>
+<input id="loginId" required>
+<label>Security PIN</label>
+<input id="loginPin" type="password" required>
 <button class="wide">Login</button>
 </form>
-
-<p class="msg" id="loginMsg">Secure login connection pending.</p>
-
-<button class="wide ghost" data-go="register">Create account</button>
+<p id="loginMsg" class="msg"></p>
 </div>
 </section>
 
-<footer>Attendance Pro · Dubai, United Arab Emirates</footer>
+<section class="page" id="admin" hidden>
+<div class="card">
+<h2>Admin dashboard</h2>
+<label>Username</label>
+<input id="adminUser">
+<label>Password</label>
+<input id="adminPassword" type="password">
+<button class="wide" id="adminLoad">Load dashboard</button>
+<p id="adminMsg" class="msg"></p>
+</div>
+<div class="card">
+<div class="grid">
+<div class="stat">
+<small>Employees</small>
+<b id="adminTotal">—</b>
+</div>
+<div class="stat">
+<small>Present today</small>
+<b class="green" id="adminPresent">—</b>
+</div>
+<div class="stat">
+<small>Absent today</small>
+<b class="red" id="adminAbsent">—</b>
+</div>
+<div class="stat">
+<small>On leave</small>
+<b class="blue" id="adminLeave">—</b>
+</div>
+</div>
+</div>
+<div class="card">
+<h2>Employees</h2>
+<div id="adminEmployees"></div>
+</div>
+<div class="card">
+<h2>Pending leave requests</h2>
+<div id="adminRequests"></div>
+</div>
+</section>
+
+<footer>Attendance Pro | Dubai, UAE</footer>
 </main>
 
 <nav>
 <button data-go="home" class="active"><b>⌂</b>Home</button>
 <button data-go="report"><b>▦</b>Attendance</button>
+<button data-go="leavePage"><b>▤</b>Leave</button>
 <button data-go="alerts"><b>♧</b>Alerts</button>
 <button data-go="profile"><b>◎</b>Profile</button>
 </nav>
 <script>
 const $=id=>document.getElementById(id);
+const zone='Asia/Dubai';
+const base='https://sadar.app.n8n.cloud/webhook/';
+
+const endpoints={
+attendance:base+'labour-attendance',
+report:base+'attendance-report',
+register:base+'employee-register',
+login:base+'employee-login',
+lookup:base+'employee-lookup',
+leave:base+'leave-request',
+leaves:base+'employee-leaves',
+admin:base+'admin-dashboard',
+decision:base+'leave-decision'
+};
+
 const read=k=>{
 try{return localStorage.getItem(k)||''}
 catch{return ''}
 };
+
 const save=(k,v)=>{
 try{localStorage.setItem(k,v)}catch{}
 };
 
-const zone='Asia/Dubai';
-const endpoint='https://sadar.app.n8n.cloud/webhook/labour-attendance';
-const reportEndpoint='https://sadar.app.n8n.cloud/webhook/attendance-report';
-
 let type='';
+let session=null;
+let history=[];
+let reportVersion=0;
+let lookupVersion=0;
 let rendered='';
 let lastAlert='';
-let reportVersion=0;
+
+function msg(id,text,ok=false){
+$(id).textContent=text;
+$(id).style.color=ok?'#34d399':'var(--muted)';
+}
 
 function dateKey(){
 const p=Object.fromEntries(
@@ -316,50 +532,65 @@ return JSON.parse(read(recordKey(id,date))||'{}');
 }catch{return {}}
 }
 
-function showStatus(){
-const id=$('employeeId').value.trim();
-const data=getRecord(id,dateKey());
-
-$('checkInTime').textContent=data.checkIn||'—';
-$('checkOutTime').textContent=data.checkOut||'—';
-
-$('statusText').textContent=data.checkOut
-?'Last confirmed action: Check Out (this device)'
-:data.checkIn
-?'Last confirmed action: Check In (this device)'
-:'No confirmed attendance on this device.';
+function auth(user,password){
+return 'Basic '+btoa(String.fromCharCode(
+...new TextEncoder().encode(user+':'+password)
+));
 }
 
-function resetReport(){
-reportVersion++;
+async function api(url,body,authorization){
+if(!navigator.onLine)throw new Error('No internet connection.');
 
-for(const k of [
-'fullDays','halfDays','absentDays','totalDays',
-'rFull','rHalf','rAbsent','rTotal'
-]){
-$(k).textContent='—';
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),20000);
+
+const headers={'Accept':'application/json'};
+
+if(body!==undefined){
+headers['Content-Type']='application/json';
 }
 
-$('reportName').textContent='Employee summary';
-$('overviewEmployee').textContent='No report loaded';
-$('reportPeriod').textContent='Reporting period not verified';
-$('updated').textContent='Last updated: —';
-$('reportPassword').value='';
-$('reportMsg').textContent='Enter authorized credentials.';
-$('reportMsg').style.color='var(--muted)';
-$('refresh').disabled=false;
+if(authorization){
+headers.Authorization=authorization;
 }
 
-$('employeeId').value=read('employeeId');
-$('employeeName').value=read('employeeName');
+try{
+const r=await fetch(url,{
+method:body===undefined?'GET':'POST',
+headers,
+body:body===undefined?undefined:JSON.stringify(body),
+cache:'no-store',
+credentials:'omit',
+signal:controller.signal
+});
 
-$('employeeId').oninput=()=>{
-showStatus();
-resetReport();
-$('reportId').value=$('employeeId').value.trim();
-};
+if(r.status===401)throw new Error('Unauthorized credentials.');
+if(!r.ok)throw new Error('Server error: '+r.status);
 
-$('reportId').oninput=resetReport;
+const data=await r.json();
+
+if(data.success!==true){
+throw new Error(data.message||'Request not confirmed.');
+}
+
+return data;
+}finally{
+clearTimeout(timer);
+}
+}
+
+function connection(){
+$('connection').textContent=navigator.onLine
+?'● Internet connected'
+:'● Offline - attendance unavailable';
+
+$('connection').style.color=navigator.onLine
+?'#34d399':'#fb7185';
+}
+
+window.addEventListener('online',connection);
+window.addEventListener('offline',connection);
+connection();
 
 document.body.classList.toggle('light',read('theme')==='light');
 
@@ -375,13 +606,9 @@ p.hidden=p.id!==id;
 
 document.querySelectorAll('nav button').forEach(b=>{
 b.classList.toggle('active',b.dataset.go===(
-['register','login'].includes(id)?'profile':id
+['register','login','admin'].includes(id)?'profile':id
 ));
 });
-
-$('profileName').textContent=$('employeeName').value.trim()
-?$('employeeName').value.trim()+' (unverified)'
-:'Not signed in';
 
 if(id==='home')showStatus();
 
@@ -393,12 +620,87 @@ if(id!=='report'){
 $('reportPassword').value='';
 }
 
+if(id!=='admin'){
+$('adminPassword').value='';
+}
+
 window.scrollTo(0,0);
 }
 
 document.querySelectorAll('[data-go]').forEach(b=>{
 b.onclick=()=>go(b.dataset.go);
 });
+
+$('employeeId').value=read('employeeId');
+$('employeeName').value=read('employeeName');
+
+function showStatus(){
+const id=$('employeeId').value.trim();
+const data=getRecord(id,dateKey());
+
+$('checkInTime').textContent=data.checkIn||'—';
+$('checkOutTime').textContent=data.checkOut||'—';
+
+$('statusText').textContent=data.checkOut
+?'Check Out confirmed on this device'
+:data.checkIn
+?'Check In confirmed on this device'
+:'No confirmed attendance on this device';
+}
+
+function resetReport(){
+reportVersion++;
+history=[];
+
+for(const k of [
+'fullDays','halfDays','absentDays','totalDays',
+'rFull','rHalf','rAbsent','rTotal'
+]){
+$(k).textContent='—';
+}
+
+$('reportName').textContent='Employee summary';
+$('reportPeriod').textContent='';
+$('history').textContent='No report loaded.';
+$('reportPassword').value='';
+$('refresh').disabled=false;
+renderCalendar();
+}
+
+$('employeeId').oninput=()=>{
+lookupVersion++;
+$('employeeName').value='';
+$('reportId').value=$('employeeId').value.trim();
+resetReport();
+showStatus();
+};
+
+$('employeeId').onchange=async()=>{
+const id=$('employeeId').value.trim();
+if(!id)return;
+const version=++lookupVersion;
+
+try{
+const url=new URL(endpoints.lookup);
+url.searchParams.set('employeeId',id);
+const data=await api(url.toString());
+
+if(version!==lookupVersion)return;
+
+if(String(data.employeeId)!==id||!data.employeeName){
+throw new Error('Employee not verified.');
+}
+
+$('employeeName').value=data.employeeName;
+msg('message','Employee found.',true);
+
+}catch{
+if(version!==lookupVersion)return;
+msg('message','Automatic lookup unavailable. Enter your name manually.');
+}
+};
+
+$('reportId').oninput=resetReport;
 
 function select(t){
 type=t;
@@ -413,10 +715,9 @@ $('submit').onclick=async()=>{
 const id=$('employeeId').value.trim();
 const name=$('employeeName').value.trim();
 const action=type;
-const m=$('message');
 
 if(!id||!name||!action){
-m.textContent='Enter ID, name and select attendance type.';
+msg('message','Enter ID, name and attendance type.');
 return;
 }
 
@@ -424,65 +725,42 @@ const today=dateKey();
 const existing=getRecord(id,today);
 
 if(action==='check in'&&existing.checkIn){
-m.textContent='Check In already saved on this device today.';
+msg('message','Check In already confirmed today on this device.');
 return;
 }
 
 if(action==='check out'&&existing.checkOut){
-m.textContent='Check Out already saved on this device today.';
+msg('message','Check Out already confirmed today on this device.');
 return;
 }
 
-for(const k of [
-'submit','in','out','employeeId','employeeName'
-]){
-$(k).disabled=true;
-}
+const controls=['submit','in','out','employeeId','employeeName'];
+controls.forEach(k=>$(k).disabled=true);
 
-m.style.color='var(--muted)';
-m.textContent='Connecting…';
+msg('message','Connecting...');
 
 try{
-const r=await fetch(endpoint,{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({
+const data=await api(endpoints.attendance,{
 employeeId:id,
 employeeName:name,
 attendanceType:action
-})
-});
-
-if(!r.ok)throw new Error('HTTP '+r.status);
-
-const data=await r.json();
-
-if(data.success!==true){
-m.textContent='Attendance not confirmed. Check Google Sheets before retrying.';
-return;
-}
+},session?'Bearer '+session.token:undefined);
 
 const time=data.time||data.Time;
 
-if(!time){
-m.textContent='Attendance accepted but time missing. Check Google Sheets.';
-return;
+if(!time)throw new Error('Server time missing.');
+
+let date=String(data.date||data.Date||today);
+
+if(/^\d{2}\/\d{2}\/\d{4}$/.test(date)){
+date=date.split('/').reverse().join('-');
 }
 
-let serverDate=String(data.date||data.Date||today);
-
-if(!/^\d{4}-\d{2}-\d{2}$/.test(serverDate)){
-const p=serverDate.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-
-if(p){
-serverDate=p[3]+'-'+p[2]+'-'+p[1];
-}else{
-m.textContent='Unknown server date. Check Google Sheets.';
-return;
-}
+if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+throw new Error('Invalid server date.');
 }
 
-const record=getRecord(id,serverDate);
+const record=getRecord(id,date);
 
 if(action==='check in'){
 record.checkIn=String(time);
@@ -490,151 +768,91 @@ record.checkIn=String(time);
 record.checkOut=String(time);
 }
 
-save(recordKey(id,serverDate),JSON.stringify(record));
+save(recordKey(id,date),JSON.stringify(record));
 save('employeeId',id);
 save('employeeName',name);
 
 showStatus();
 resetReport();
-
-m.style.color='#34d399';
-m.textContent='✓ Attendance recorded successfully at '+time;
-
 select('');
 
+msg('message','Attendance confirmed at '+time,true);
+
 }catch(error){
-m.style.color='#fb7185';
-m.textContent='Confirmation failed. Check Google Sheets before retrying.';
+msg('message',error.message+' Check Google Sheets before retrying.');
 }finally{
-for(const k of [
-'submit','in','out','employeeId','employeeName'
-]){
-$(k).disabled=false;
-}
+controls.forEach(k=>$(k).disabled=false);
 }
 };
-  $('refresh').onclick=async()=>{
+
+$('refresh').onclick=async()=>{
 const id=$('reportId').value.trim();
 const user=$('reportUser').value.trim();
 const password=$('reportPassword').value;
-const msg=$('reportMsg');
 
 if(!id||!user||!password){
-msg.textContent='Enter Employee ID, username and password.';
+msg('reportMsg','Enter ID, username and password.');
 return;
 }
 
 resetReport();
-
 const version=reportVersion;
-
 $('refresh').disabled=true;
-msg.style.color='var(--muted)';
-msg.textContent='Loading attendance report…';
-
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),20000);
+msg('reportMsg','Loading report...');
 
 try{
-const url=new URL(reportEndpoint);
+const url=new URL(endpoints.report);
 url.searchParams.set('employeeId',id);
 
-const auth=btoa(
-String.fromCharCode(
-...new TextEncoder().encode(user+':'+password)
-)
-);
-
-const response=await fetch(url.toString(),{
-method:'GET',
-headers:{
-'Authorization':'Basic '+auth,
-'Accept':'application/json'
-},
-credentials:'omit',
-cache:'no-store',
-signal:controller.signal
-});
+const data=await api(url.toString(),undefined,auth(user,password));
 
 if(version!==reportVersion)return;
-
-if(response.status===401){
-throw new Error('Incorrect username or password.');
-}
-
-if(!response.ok){
-throw new Error('Server error: '+response.status);
-}
-
-const data=await response.json();
-
-if(version!==reportVersion)return;
-
-if(data.success!==true){
-throw new Error('Report not found.');
-}
 
 if(String(data.employeeId).trim()!==id){
 throw new Error('Employee ID mismatch.');
 }
 
 const fields=[
-['fullDays','rFull','fullDays'],
-['halfDays','rHalf','halfDays'],
-['absentDays','rAbsent','absentDays'],
-['totalDays','rTotal','totalDays']
+['fullDays','rFull'],
+['halfDays','rHalf'],
+['absentDays','rAbsent'],
+['totalDays','rTotal']
 ];
 
-for(const [home,report,key] of fields){
-const value=data[key];
-
-if(value===null||value===undefined||value===''||
-!Number.isFinite(Number(value))||Number(value)<0){
-throw new Error('Incomplete attendance report.');
+for(const [key,target] of fields){
+const v=data[key];
+if(v===null||v===undefined||v===''||
+!Number.isFinite(Number(v))||Number(v)<0){
+throw new Error('Incomplete report.');
 }
 }
 
-for(const [home,report,key] of fields){
-$(report).textContent=String(data[key]);
+for(const [key,target] of fields){
+$(target).textContent=data[key];
 
 if($('employeeId').value.trim()===id){
-$(home).textContent=String(data[key]);
+$(key).textContent=data[key];
 }
 }
 
-const name=String(data.employeeName||id);
+$('reportName').textContent=(data.employeeName||id)+' - '+id;
 
-$('reportName').textContent=name+' — '+id;
+$('reportPeriod').textContent=data.startDate&&data.endDate
+?data.startDate+' to '+data.endDate
+:'Reporting period not supplied';
 
-if($('employeeId').value.trim()===id){
-$('overviewEmployee').textContent=name+' — '+id;
-}
+history=Array.isArray(data.history)?data.history:[];
 
-if(data.startDate&&data.endDate){
-$('reportPeriod').textContent=data.startDate+' – '+data.endDate;
-}
+renderCalendar();
+renderHistory();
 
-$('updated').textContent='Last updated: '+
-new Date().toLocaleString('en-GB',{timeZone:zone});
-
-msg.style.color='#34d399';
-msg.textContent='✓ Attendance report loaded successfully.';
+msg('reportMsg','Report loaded successfully.',true);
 
 }catch(error){
-
-if(version!==reportVersion)return;
-
-msg.style.color='#fb7185';
-
-msg.textContent=error.name==='AbortError'
-?'Request timed out.'
-:error instanceof TypeError
-?'Connection blocked or unavailable. Check n8n CORS settings.'
-:error.message;
-
+if(version===reportVersion){
+msg('reportMsg',error.message);
+}
 }finally{
-clearTimeout(timer);
-
 if(version===reportVersion){
 $('refresh').disabled=false;
 $('reportPassword').value='';
@@ -642,9 +860,176 @@ $('reportPassword').value='';
 }
 };
 
-$('clearReport').onclick=resetReport;
+$('clearReport').onclick=()=>{
+resetReport();
+msg('reportMsg','Report cleared.');
+};
 
-$('clear').onclick=()=>{
+function renderCalendar(){
+const c=$('calendar');
+const date=dateKey();
+const [y,m,d]=date.split('-').map(Number);
+
+$('month').textContent=new Date().toLocaleDateString('en-GB',{
+timeZone:zone,
+month:'long',
+year:'numeric'
+});
+
+c.replaceChildren();
+
+for(const w of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']){
+const x=document.createElement('small');
+x.textContent=w;
+c.append(x);
+}
+
+const offset=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7;
+
+for(let i=0;i<offset;i++){
+c.append(document.createElement('div'));
+}
+
+for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){
+const x=document.createElement('span');
+x.textContent=i;
+
+const key=y+'-'+String(m).padStart(2,'0')+'-'+String(i).padStart(2,'0');
+
+const record=history.find(r=>r.date===key);
+
+if(record){
+const status=String(record.status||'').toLowerCase();
+
+const map={
+present:'present',
+'full day':'present',
+absent:'absent',
+'half day':'half',
+leave:'leave'
+};
+
+if(map[status])x.classList.add(map[status]);
+}
+
+if(i===d)x.classList.add('today');
+
+c.append(x);
+}
+}
+
+function addRecord(parent,text){
+const div=document.createElement('div');
+div.className='record';
+div.textContent=text;
+parent.append(div);
+return div;
+}
+
+function renderHistory(){
+const box=$('history');
+box.replaceChildren();
+
+if(!history.length){
+box.textContent='No daily history supplied by server.';
+return;
+}
+
+for(const r of history){
+addRecord(box,[
+r.date,
+r.status,
+r.checkIn||'—',
+r.checkOut||'—'
+].join(' | '));
+}
+}
+  $('registration').onsubmit=async e=>{
+e.preventDefault();
+
+const button=e.target.querySelector('button');
+button.disabled=true;
+
+msg('regMsg','Creating account...');
+
+try{
+const data=await api(endpoints.register,{
+employeeName:$('regName').value.trim(),
+mobile:$('regMobile').value.trim(),
+jobTitle:$('regJob').value.trim(),
+joiningDate:$('regDate').value,
+pin:$('regPin').value
+});
+
+if(!data.employeeId){
+throw new Error('Employee ID missing.');
+}
+
+$('loginId').value=data.employeeId;
+
+msg('regMsg','Registration confirmed. Your ID: '+data.employeeId,true);
+
+e.target.reset();
+
+}catch(error){
+msg('regMsg',error.message);
+}finally{
+$('regPin').value='';
+button.disabled=false;
+}
+};
+
+$('loginForm').onsubmit=async e=>{
+e.preventDefault();
+
+const button=e.target.querySelector('button');
+button.disabled=true;
+
+msg('loginMsg','Signing in...');
+
+try{
+const data=await api(endpoints.login,{
+employeeId:$('loginId').value.trim(),
+pin:$('loginPin').value
+});
+
+if(!data.token||!data.employeeId||!data.employeeName){
+throw new Error('Incomplete login response.');
+}
+
+session={
+token:data.token,
+id:data.employeeId,
+name:data.employeeName
+};
+
+$('employeeId').value=session.id;
+$('employeeName').value=session.name;
+
+save('employeeId',session.id);
+save('employeeName',session.name);
+
+$('profileName').textContent=session.name;
+$('profileId').textContent=session.id;
+
+resetReport();
+showStatus();
+go('home');
+
+msg('message','Login successful.',true);
+
+}catch(error){
+msg('loginMsg',error.message);
+}finally{
+$('loginPin').value='';
+button.disabled=false;
+}
+};
+
+$('logout').onclick=()=>{
+session=null;
+lookupVersion++;
+
 save('employeeId','');
 save('employeeName','');
 
@@ -652,20 +1037,218 @@ $('employeeId').value='';
 $('employeeName').value='';
 $('reportId').value='';
 $('reportUser').value='';
-$('profileName').textContent='Not signed in';
+$('profileName').textContent='Employee';
+$('profileId').textContent='Not signed in';
+$('adminUser').value='';
+$('adminPassword').value='';
+
+$('adminEmployees').replaceChildren();
+$('adminRequests').replaceChildren();
+$('leaveHistory').replaceChildren();
+
+for(const k of [
+'adminTotal','adminPresent','adminAbsent','adminLeave'
+]){
+$(k).textContent='—';
+}
 
 resetReport();
 showStatus();
+go('login');
 };
 
-$('registration').onsubmit=e=>{
+$('leaveForm').onsubmit=async e=>{
 e.preventDefault();
-$('regMsg').textContent='Secure registration connection pending.';
+
+if(!session){
+msg('leaveMsg','Please login first.');
+return;
+}
+
+if($('leaveFrom').value>$('leaveTo').value){
+msg('leaveMsg','Invalid date range.');
+return;
+}
+
+const button=e.target.querySelector('button');
+button.disabled=true;
+
+try{
+await api(endpoints.leave,{
+employeeId:session.id,
+leaveType:$('leaveType').value,
+fromDate:$('leaveFrom').value,
+toDate:$('leaveTo').value,
+reason:$('leaveReason').value.trim()
+},'Bearer '+session.token);
+
+msg('leaveMsg','Leave request submitted.',true);
+e.target.reset();
+
+}catch(error){
+msg('leaveMsg',error.message);
+}finally{
+button.disabled=false;
+}
 };
 
-$('loginForm').onsubmit=e=>{
-e.preventDefault();
-$('loginMsg').textContent='Secure login connection pending.';
+$('loadLeaves').onclick=async()=>{
+if(!session){
+msg('leaveMsg','Please login first.');
+return;
+}
+
+try{
+const data=await api(
+endpoints.leaves,
+undefined,
+'Bearer '+session.token
+);
+
+const box=$('leaveHistory');
+box.replaceChildren();
+
+const requests=Array.isArray(data.requests)?data.requests:[];
+
+if(!requests.length){
+box.textContent='No leave requests.';
+}
+
+for(const r of requests){
+addRecord(box,[
+r.leaveType,
+r.fromDate,
+r.toDate,
+r.status
+].join(' | '));
+}
+
+}catch(error){
+msg('leaveMsg',error.message);
+}
+};
+
+$('adminLoad').onclick=async()=>{
+const user=$('adminUser').value.trim();
+const password=$('adminPassword').value;
+
+if(!user||!password){
+msg('adminMsg','Enter admin credentials.');
+return;
+}
+
+$('adminLoad').disabled=true;
+
+try{
+const data=await api(
+endpoints.admin,
+undefined,
+auth(user,password)
+);
+
+$('adminTotal').textContent=data.totalEmployees??'—';
+$('adminPresent').textContent=data.presentToday??'—';
+$('adminAbsent').textContent=data.absentToday??'—';
+$('adminLeave').textContent=data.onLeave??'—';
+
+const employees=$('adminEmployees');
+employees.replaceChildren();
+
+for(const employee of data.employees||[]){
+addRecord(employees,[
+employee.employeeId,
+employee.employeeName,
+employee.status
+].join(' | '));
+}
+
+const requests=$('adminRequests');
+requests.replaceChildren();
+
+for(const r of data.requests||[]){
+const div=addRecord(requests,[
+r.employeeName,
+r.leaveType,
+r.fromDate,
+r.toDate
+].join(' | '));
+
+const grid=document.createElement('div');
+grid.className='grid';
+
+for(const decision of ['Approved','Rejected']){
+const button=document.createElement('button');
+
+button.textContent=decision==='Approved'
+?'Approve':'Reject';
+
+button.className=decision==='Approved'?'in':'out';
+
+button.onclick=async()=>{
+const u=$('adminUser').value.trim();
+const p=prompt('Enter admin password to confirm');
+
+if(!p)return;
+
+grid.querySelectorAll('button').forEach(b=>b.disabled=true);
+
+try{
+await api(endpoints.decision,{
+requestId:r.requestId,
+status:decision
+},auth(u,p));
+
+grid.replaceChildren();
+addRecord(div,'Status: '+decision);
+
+}catch(error){
+msg('adminMsg',error.message);
+grid.querySelectorAll('button').forEach(b=>b.disabled=false);
+}
+};
+
+grid.append(button);
+}
+
+div.append(grid);
+}
+
+msg('adminMsg','Dashboard loaded.',true);
+
+}catch(error){
+msg('adminMsg',error.message);
+}finally{
+$('adminPassword').value='';
+$('adminLoad').disabled=false;
+}
+};
+
+function reminder(text){
+if('Notification' in window&&
+Notification.permission==='granted'){
+new Notification('Attendance Pro',{body:text});
+}else{
+alert(text);
+}
+}
+
+for(const k of ['morning','evening']){
+$(k).checked=read(k)==='yes';
+
+$(k).onchange=async()=>{
+save(k,$(k).checked?'yes':'no');
+
+if($(k).checked&&'Notification' in window&&
+Notification.permission==='default'){
+try{
+await Notification.requestPermission();
+}catch{}
+}
+};
+}
+
+$('testAlert').onclick=()=>{
+reminder('Attendance Pro reminder test');
 };
 
 function tick(){
@@ -686,93 +1269,46 @@ month:'long',
 year:'numeric'
 });
 
-const parts=Object.fromEntries(
-new Intl.DateTimeFormat('en-GB',{
+const date=dateKey();
+
+if(date!==rendered){
+rendered=date;
+showStatus();
+resetReport();
+}
+
+const time=now.toLocaleTimeString('en-GB',{
 timeZone:zone,
-year:'numeric',
-month:'2-digit',
-day:'2-digit',
 hour:'2-digit',
 minute:'2-digit',
 hourCycle:'h23'
-}).formatToParts(now).map(p=>[p.type,p.value])
-);
-
-const key=parts.year+'-'+parts.month+'-'+parts.day;
-
-if(key!==rendered){
-rendered=key;
-showStatus();
-resetReport();
-
-document.querySelectorAll('.month').forEach(x=>{
-x.textContent=now.toLocaleDateString('en-GB',{
-timeZone:zone,
-month:'long',
-year:'numeric'
-});
 });
 
-const y=+parts.year;
-const m=+parts.month;
-const d=+parts.day;
-const c=$('calendar');
+const key=date+time;
 
-c.replaceChildren();
-
-for(const w of [
-'Mon','Tue','Wed','Thu','Fri','Sat','Sun'
-]){
-const x=document.createElement('small');
-x.textContent=w;
-c.append(x);
-}
-
-for(let i=0;i<(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7;i++){
-c.append(document.createElement('div'));
-}
-
-for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){
-const x=document.createElement('span');
-x.textContent=i;
-if(i===d)x.className='today';
-c.append(x);
-}
-}
-
-const time=parts.hour+':'+parts.minute;
-const alertKey=key+time;
-
-if(alertKey!==lastAlert&&(
+if(lastAlert!==key&&read('lastAlert')!==key){
+if(
 (time==='07:50'&&$('morning').checked)||
 (time==='16:50'&&$('evening').checked)
-)){
-lastAlert=alertKey;
+){
+lastAlert=key;
+save('lastAlert',key);
 
-alert(time==='07:50'
+reminder(time==='07:50'
 ?'Duty starts in 10 minutes.'
 :'Duty ends in 10 minutes.');
 }
 }
-
-for(const k of ['morning','evening']){
-$(k).checked=read(k)==='yes';
-
-$(k).onchange=()=>{
-save(k,$(k).checked?'yes':'no');
-};
 }
 
-$('testAlert').onclick=()=>{
-alert('Attendance Pro reminder test');
-};
-
 showStatus();
+renderCalendar();
 tick();
 setInterval(tick,1000);
 
 if('serviceWorker' in navigator){
-navigator.serviceWorker.register('./sw.js').catch(console.error);
+navigator.serviceWorker.register('./sw.js')
+.catch(console.error);
 }
 </script>
 </body>
