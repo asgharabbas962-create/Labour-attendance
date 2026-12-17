@@ -601,7 +601,9 @@ save('theme',document.body.classList.contains('light')?'light':'dark');
 
 function go(id){
 if(!session || !session.token){
-if(id!=='login' && id!=='register'){
+if(id==='profile'){
+id='register';
+}else if(id!=='register'){
 id='login';
 }
 }
