@@ -1,4 +1,4 @@
-const CACHE_NAME = "attendance-v8";
+const CACHE_NAME = "attendance-v9";
 
 const FILES = [
   "./",
@@ -9,30 +9,56 @@ const FILES = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES);
-    })
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(
+        FILES.map(file => new Request(file, {
+          cache: "reload"
+        }))
+      ))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      );
-    })
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key =>
+          key.startsWith("attendance-") &&
+          key !== CACHE_NAME
+        ).map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  if (new URL(event.request.url).origin !== self.location.origin) return;
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  if (new URL(request.url).origin !==
+      self.location.origin) return;
 
   event.respondWith(
-    fetch(event.request).catch(() => {
-      return caches.match(event.request);
-    })
+    fetch(request, { cache: "no-store" })
+      .then(async response => {
+        if (response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          const page = await caches.match("./index.html");
+          if (page) return page;
+        }
+
+        return new Response("Offline", { status: 503 });
+      })
   );
 });
