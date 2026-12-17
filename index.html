@@ -600,6 +600,11 @@ save('theme',document.body.classList.contains('light')?'light':'dark');
 };
 
 function go(id){
+if(!session || !session.token){
+if(id!=='login' && id!=='register'){
+id='login';
+}
+}
 document.querySelectorAll('.page').forEach(p=>{
 p.hidden=p.id!==id;
 });
