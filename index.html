@@ -712,8 +712,14 @@ $('in').onclick=()=>select('check in');
 $('out').onclick=()=>select('check out');
 
 $('submit').onclick=async()=>{
-const id=$('employeeId').value.trim();
-const name=$('employeeName').value.trim();
+if(!session || !session.token){
+msg('message','Please login first.');
+go('login');
+return;
+}
+
+const id=session.id;
+const name=session.name;
 const action=type;
 
 if(!id||!name||!action){
