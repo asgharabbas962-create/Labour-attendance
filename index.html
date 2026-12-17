@@ -377,12 +377,35 @@ margin-top:20px
 <div class="avatar">👤</div>
 <h2 id="profileName">Employee</h2>
 <p id="profileId">Not signed in</p>
-<div class="grid">
-<button data-go="register">Register</button>
-<button data-go="login">Login</button>
+
+<hr>
+
+<div style="text-align:left;padding:10px">
+
+<p>📱 Mobile Number</p>
+<b id="profileMobile">—</b>
+
+<hr>
+
+<p>💼 Job Title</p>
+<b id="profileJob">—</b>
+
+<hr>
+
+<p>📅 Joining Date</p>
+<b id="profileDate">—</b>
+
+<hr>
+
+<p>🟢 Account Status</p>
+<b id="profileStatus">—</b>
+
 </div>
+
 <button class="wide ghost" data-go="admin">Admin panel</button>
+
 <button class="wide out" id="logout">Logout</button>
+
 </div>
 </section>
 
@@ -418,6 +441,7 @@ margin-top:20px
 <button class="wide">Login</button>
 </form>
 <p id="loginMsg" class="msg"></p>
+  <button class="wide ghost" data-go="register">Create Account</button>
 </div>
 </section>
 
@@ -1024,7 +1048,10 @@ save('employeeName',session.name);
 
 $('profileName').textContent=session.name;
 $('profileId').textContent=session.id;
-
+$('profileMobile').textContent=data.mobile||'—';
+$('profileJob').textContent=data.jobTitle||'—';
+$('profileDate').textContent=data.joiningDate||'—';
+$('profileStatus').textContent=data.status||'—';
 resetReport();
 showStatus();
 go('home');
@@ -1052,6 +1079,10 @@ $('reportId').value='';
 $('reportUser').value='';
 $('profileName').textContent='Employee';
 $('profileId').textContent='Not signed in';
+  $('profileMobile').textContent='—';
+$('profileJob').textContent='—';
+$('profileDate').textContent='—';
+$('profileStatus').textContent='—';
 $('adminUser').value='';
 $('adminPassword').value='';
 
